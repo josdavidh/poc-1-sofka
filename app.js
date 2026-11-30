@@ -4,14 +4,13 @@
    Al Revés — todo vive en memoria; nada sale del dispositivo.
    ========================================================= */
 
-const MAX_REC_MS = 60000;   // RNF-08 (RF-11 decía 90 s: se contradice con RNF-08/04/05/10)
-const MAX_CHARS = 120;      // RNF-09 (RF-05 decía 150: se contradice con RNF-09/07)
-const WIN_THRESHOLD = 80;   // RNF-11 y README: gana con >= 80 %
+const MAX_REC_MS = 60000;   // RF-11, RNF-08
+const MAX_CHARS = 120;      // RF-05, RNF-09
+const WIN_THRESHOLD = 80;   // RF-29, RF-30, RNF-11: gana con >= 80 %
 
-/* ---------- Textos (RNF-19: botón para cambiar a inglés) ---------- */
+/* ---------- Textos: 100 % en español (RNF-19) ---------- */
 const I18N = {
   es: {
-    langToggle: 'English',
     tagline: 'Un juego de voz para dos personas y un solo celular.',
     rule1: 'Jugador A escribe en secreto una frase y se graba diciéndola.',
     rule2: 'Jugador B escucha esa grabación al revés e intenta imitar el sonido grabándose.',
@@ -56,53 +55,6 @@ const I18N = {
     errMicDenied: 'No hay permiso para usar el micrófono. Actívalo en la configuración del navegador y vuelve a intentarlo.',
     errNoMic: 'No se encontró un micrófono disponible.',
     errProcess: 'No se pudo procesar la grabación. Inténtalo de nuevo.',
-  },
-  en: {
-    langToggle: 'Español',
-    tagline: 'A voice game for two people and one phone.',
-    rule1: 'Player A secretly writes a phrase and records themselves saying it.',
-    rule2: 'Player B listens to that recording backwards and tries to imitate the sound, recording themselves.',
-    rule3: "The app reverses B's imitation: if it went well, it will sound like the original phrase.",
-    rule4: 'B types what they think A said. With 80 % similarity or more, B wins.',
-    incompatible: "This browser can't record audio. Open the app in Chrome (Android) or Safari (iPhone) over a secure connection (HTTPS).",
-    start: 'Start',
-    playerA: 'Player A',
-    aTitle: 'Your secret phrase',
-    aPhraseLabel: "Type the phrase (don't let B see it)",
-    aPhrasePh: 'E.g.: the cat eats fish',
-    aRecordHint: 'Now record yourself saying the phrase loud and clear.',
-    record: 'Record',
-    reRecord: 'Record again',
-    stop: 'Stop',
-    processing: 'Processing…',
-    aListen: 'Play my recording',
-    aDone: 'Done, pass to B',
-    stopPlay: 'Stop',
-    handTitle: 'Hand the phone to B',
-    handText: "Player A: don't say a word. Player B: start when you have the phone.",
-    handGo: "I'm B, start",
-    b1Step: 'Player B · Step 1 of 2',
-    b1Title: 'Imitate the sound',
-    b1Hint: "Listen to A's recording backwards as many times as you like and imitate it as best you can.",
-    b1Listen: 'Play backwards',
-    b1Next: 'Next',
-    b2Step: 'Player B · Step 2 of 2',
-    b2Title: 'What did A say?',
-    b2Hint: 'Play your imitation backwards: the original phrase should come out.',
-    b2Listen: 'Play my imitation backwards',
-    b2Label: 'Your answer',
-    b2Ph: 'Type the phrase you think A said',
-    b2Guess: 'Guess',
-    b2Back: 'Back to imitating',
-    resSecret: 'Secret phrase',
-    resAnswer: "B's answer",
-    resListen: "Play A's original",
-    resAgain: 'Play again',
-    win: 'B wins!',
-    lose: 'B loses',
-    errMicDenied: 'Microphone permission was denied. Enable it in your browser settings and try again.',
-    errNoMic: 'No microphone was found.',
-    errProcess: "The recording couldn't be processed. Please try again.",
   },
 };
 
@@ -329,7 +281,8 @@ function similarity(secret, answer) {
   const b = normalize(answer);
   const max = Math.max(a.length, b.length);
   if (!max) return 100;
-  return Math.round((1 - levenshtein(a, b) / max) * 100);
+  // Se trunca (no se redondea) para que un 79,5 % no cuente como 80 % (RF-29/RF-30).
+  return Math.floor((1 - levenshtein(a, b) / max) * 100);
 }
 
 /* ---------- Navegación ---------- */
@@ -347,10 +300,6 @@ if (!canRecord) {
   $('btn-empezar').disabled = true;     // RF-03
 }
 $('btn-empezar').addEventListener('click', () => { if (canRecord) go('s-a'); }); // RF-04
-$('btn-lang').addEventListener('click', () => {
-  lang = lang === 'es' ? 'en' : 'es';
-  applyI18n();
-});
 
 /* ---------- Jugador A ---------- */
 const frase = $('frase');
@@ -411,7 +360,7 @@ $('form-guess').addEventListener('submit', (e) => { // RF-26 (botón o Enter)
 
 /* ---------- Resultado ---------- */
 function renderVerdict() {
-  const win = lastResult.pct >= WIN_THRESHOLD; // RF-29/RF-30 corregidos según RNF-11
+  const win = lastResult.pct >= WIN_THRESHOLD; // RF-29, RF-30
   const v = $('verdict');
   v.classList.toggle('win', win);
   v.classList.toggle('lose', !win);

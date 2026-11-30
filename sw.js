@@ -1,5 +1,5 @@
 // Cambia la versión en cada despliegue para que los celulares reciban la nueva app.
-const CACHE = 'alreves-v1';
+const CACHE = 'alreves-v2';
 const ASSETS = [
   './',
   'index.html',

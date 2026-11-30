@@ -63,8 +63,6 @@ h2 { font-size: 1.5rem; }
 }
 .tagline { text-align: center; color: var(--muted); margin: 0; }
 
-.lang-row { display: flex; justify-content: flex-end; }
-
 .rules {
   background: var(--surface);
   border-radius: var(--radius);
