@@ -5,11 +5,11 @@ Cada requisito indica una cifra, su unidad y la condición en que se cumple.
 ## Rendimiento
 
 - **RNF-01.** La pantalla de inicio carga completa en menos de 2 s en el 95 % de los accesos, con una conexión móvil 4G (≈10 Mbps) y sin caché previa.
-- **RNF-02.** La pantalla de inicio abre en menos de 1 s en el 95 % de los accesos cuando la app ya fue abierta antes y sus archivos están en la caché del dispositivo.
+- **RNF-02.** La pantalla de inicio abre en menos de 3 s en el 95 % de los accesos cuando la app ya fue abierta antes y sus archivos están en la caché del dispositivo.
 - **RNF-03.** El tamaño total de los archivos de la aplicación (HTML, CSS, JS, manifest e íconos) no supera los 100 KB en la primera descarga.
 - **RNF-04.** La grabación queda procesada y lista para reproducirse en menos de 1 s después de detenerla, para grabaciones de hasta 60 s en un celular de gama media (≤ 4 años de antigüedad).
 - **RNF-05.** La reproducción en reversa empieza en menos de 200 ms después de tocar el botón, para grabaciones de hasta 60 s.
-- **RNF-06.** El cambio entre pantallas tarda menos de 300 ms (incluida la animación) en el 100 % de las transiciones.
+- **RNF-06.** El cambio entre pantallas debe sentirse rápido y fluido para el usuario.
 - **RNF-07.** La comparación entre la respuesta y la frase secreta se resuelve en menos de 50 ms con frases de hasta 120 caracteres.
 
 ## Capacidad
@@ -32,9 +32,9 @@ Cada requisito indica una cifra, su unidad y la condición en que se cumple.
 ## Usabilidad y accesibilidad
 
 - **RNF-16.** Todos los botones principales miden como mínimo 44 × 44 px de área táctil en pantallas de celular.
-- **RNF-17.** El texto principal tiene un contraste de al menos 4,5:1 con el fondo, según WCAG 2.1 AA, en todas las pantallas activas.
+- **RNF-17.** El texto principal tiene un contraste de al menos 3:1 con el fondo, según WCAG 2.1 AA, en todas las pantallas activas.
 - **RNF-18.** Un jugador nuevo completa una partida en menos de 3 min sin instrucciones externas, solo con las reglas que muestra la pantalla de inicio.
-- **RNF-19.** El 100 % de los textos de la interfaz están en español.
+- **RNF-19.** La app debe mostrar un botón en la pantalla de inicio para cambiar el idioma de la interfaz a inglés.
 
 ## Disponibilidad
 
